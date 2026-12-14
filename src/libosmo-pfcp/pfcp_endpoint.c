@@ -448,11 +448,9 @@ static void osmo_pfcp_iofd_recvfrom_cb(struct osmo_io_fd *iofd, int res, struct 
 		char addrbuf[INET6_ADDRSTRLEN];
 		LOGP(DLPFCP, LOGL_ERROR, "PFCP Rx from %s returned %d!\n",
 		     osmo_sockaddr_to_str_buf(addrbuf, sizeof(addrbuf), saddr), res);
+		msgb_free(msg);
 		return;
 	}
-
-	if (!msg)
-		return;
 
 	msg->l3h = msgb_data(msg);
 
