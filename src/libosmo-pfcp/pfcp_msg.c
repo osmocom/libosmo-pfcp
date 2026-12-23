@@ -333,6 +333,10 @@ int osmo_pfcp_msg_decode_header(struct osmo_gtlv_load *tlv, struct osmo_pfcp_msg
 	osmo_pfcp_msg_set_memb_ofs(m);
 
 	message_length = pfcp_header_get_message_length(c);
+	if (message_length < header_len)
+		RETURN_ERROR(-EMSGSIZE,
+			     "The header's indicated total message length %u is smaller than the received header %u",
+			     message_length, pfcp_msg_data_len);
 	if (message_length > pfcp_msg_data_len)
 		RETURN_ERROR(-EMSGSIZE,
 			     "The header's indicated total message length %u is larger than the received data %u",
