@@ -910,8 +910,10 @@ int osmo_pfcp_enc_to_str_outer_header_creation(char *buf, size_t buflen, const v
 int osmo_pfcp_dec_activate_predefined_rules(void *decoded_struct, void *decode_to, const struct osmo_gtlv_load *tlv)
 {
 	struct osmo_pfcp_ie_activate_predefined_rules *activate_predefined_rules = decode_to;
-	osmo_strlcpy(activate_predefined_rules->str, (const char *)tlv->val, OSMO_MIN(sizeof(activate_predefined_rules->str), tlv->len+1));
-	return 0;
+	int rc;
+	rc = osmo_print_n(activate_predefined_rules->str, sizeof(activate_predefined_rules->str),
+		     (const char *)tlv->val, tlv->len);
+	return rc < sizeof(activate_predefined_rules->str) ? 0 : -E2BIG;
 }
 
 int osmo_pfcp_enc_activate_predefined_rules(struct osmo_gtlv_put *tlv, const void *decoded_struct, const void *encode_from)
